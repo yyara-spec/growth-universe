@@ -1,0 +1,18 @@
+{
+  "name": "成长小宇宙 · Tamagotchi",
+  "short_name": "成长小宇宙",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f2fb",
+  "theme_color": "#f7e9ff",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

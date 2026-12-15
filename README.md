@@ -1,2 +1,19 @@
-# growth-universe
-My personal Tamagotchi-style growth planner
+# 成长小宇宙 · Tamagotchi 风格个人成长 PWA
+
+## 当前版本
+- 今日首页、电子宠物视觉、考试倒计时、每日任务与进度
+- 任务可增删改，支持期末复习、IELTS 雅思、日常分类和自定义日期/状态
+- 25 分钟专注计时，完成后记录学习时长
+- 本地 localStorage 持久化
+- PWA manifest、Service Worker、iPhone 主屏幕图标
+
+## 在 iPhone 安装
+1. 将整个文件夹部署到支持 HTTPS 的静态网站托管服务（例如 GitHub Pages、Netlify 或 Vercel）。
+2. 用 iPhone Safari 打开部署后的网址。
+3. 点击分享 → 添加到主屏幕。
+
+## 注意
+- 数据保存在当前浏览器设备本地；清除 Safari 网站数据或更换设备前请先导出/备份（当前版本尚未加入云同步与导出）。
+- IELTS 默认暂定 2027-02-15 作为倒计时日期；可点右上角设置填写准确考试日。这个日期不是已确认的考试日期。
+- 考试日期基于你此前提供的考试安排录入，Cross-cultural 科目名称暂按可辨识部分补全为 Cross-cultural Communication，建议你核对。
+- 目前是可运行的第一版，日历完整月视图、数据导出/导入、可编辑考试列表、宠物成长互动和提醒仍待后续迭代。

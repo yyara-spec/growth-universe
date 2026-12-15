@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7e9ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="成长小宇宙">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>成长小宇宙 · Tamagotchi</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div><div class="eyebrow">MY LITTLE UNIVERSE</div><h1>成长小宇宙 <span>✦</span></h1></div>
+    <button class="icon-btn" id="settingsBtn" aria-label="设置">⚙</button>
+  </header>
+
+  <main>
+    <section class="hero panel">
+      <div class="hero-copy">
+        <div class="date-line" id="todayLabel"></div>
+        <h2>今天也要<br>慢慢长大呀！</h2>
+        <p>不必完美，向前一点点就很好。</p>
+        <div class="streak-pill">♡ <span id="doneCount">0</span> 项任务已完成</div>
+      </div>
+      <div class="pet-stage">
+        <div class="spark s1">✦</div><div class="spark s2">♡</div>
+        <div class="pixel-pet" aria-label="像素电子宠物">
+          <div class="antenna"></div><div class="pet-face">
+            <i class="eye left"></i><i class="eye right"></i><i class="cheek l"></i><i class="cheek r"></i><i class="mouth"></i>
+          </div><div class="pet-feet"><i></i><i></i></div>
+        </div>
+        <div class="pet-name">MIMI <small>Lv. <span id="level">1</span></small></div>
+      </div>
+    </section>
+
+    <section class="countdown-grid">
+      <article class="count-card exam-card">
+        <div class="card-kicker">NEXT EXAM · 期末考试</div>
+        <div class="count-num"><span id="examDays">—</span><small>天</small></div>
+        <div class="count-name" id="nextExamName">添加你的考试</div>
+        <div class="count-date" id="nextExamDate">考试日期待设置</div>
+      </article>
+      <article class="count-card ielts-card">
+        <div class="card-kicker">IELTS · 雅思目标</div>
+        <div class="count-num"><span id="ieltsDays">—</span><small>天</small></div>
+        <div class="count-name">2027年2月 · 目标 7.0</div>
+        <div class="count-date">具体考试日可在设置中填写</div>
+      </article>
+    </section>
+
+    <section class="panel progress-panel">
+      <div class="section-heading"><div><div class="eyebrow">DAILY QUEST</div><h3>今日进度</h3></div><strong id="progressPercent">0%</strong></div>
+      <div class="progress-track"><div id="progressFill"></div></div>
+      <div class="progress-meta"><span id="progressText">完成 0 / 0 项</span><span id="studyToday">学习 0 分钟</span></div>
+    </section>
+
+    <section class="panel task-panel">
+      <div class="section-heading"><div><div class="eyebrow">YOUR LITTLE STEPS</div><h3>今日任务</h3></div><button class="text-btn" id="addTaskBtn">＋ 添加</button></div>
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyTasks" class="empty-state">今天还没有安排任务。<br>给自己添加一个小目标吧 ♡</div>
+    </section>
+
+    <section class="panel timer-panel">
+      <div class="section-heading"><div><div class="eyebrow">FOCUS TIME</div><h3>专注时光</h3></div><span class="timer-tag">✦ STUDY</span></div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <input id="focusLabel" class="soft-input" placeholder="这段时间想做什么？" maxlength="60">
+      <div class="timer-actions"><button class="primary-btn" id="timerStart">开始专注</button><button class="secondary-btn" id="timerReset">重置</button></div>
+      <div class="timer-note">每一段认真投入的时间，都会被好好记下来。</div>
+    </section>
+
+    <section class="panel quick-panel">
+      <div class="section-heading"><div><div class="eyebrow">MY PLANS</div><h3>我的复习计划</h3></div></div>
+      <div class="plan-links">
+        <button data-plan="期末复习" class="plan-link"><span>📚</span><b>期末复习</b><small>自由填写 · 随时调整</small><i>›</i></button>
+        <button data-plan="IELTS 雅思" class="plan-link"><span>🌷</span><b>IELTS 雅思</b><small>听说读写 · 灵活安排</small><i>›</i></button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home"><span>⌂</span>今日</button>
+    <button class="nav-item" data-tab="calendar"><span>▦</span>日历</button>
+    <button class="nav-item" data-tab="plans"><span>✎</span>计划</button>
+    <button class="nav-item" data-tab="stats"><span>♡</span>成长</button>
+  </nav>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <section class="modal">
+    <div class="modal-head"><h3 id="modalTitle">添加任务</h3><button class="icon-btn" id="modalClose">×</button></div>
+    <form id="taskForm">
+      <input type="hidden" id="taskId">
+      <label>任务名称<input id="taskName" required maxlength="80" placeholder="例如：复习宏观经济学第三章"></label>
+      <label>所属计划<select id="taskCategory"><option>日常</option><option>期末复习</option><option>IELTS 雅思</option></select></label>
+      <label>日期<input id="taskDate" type="date" required></label>
+      <label>时间（可选）<input id="taskTime" type="time"></label>
+      <label>备注（可选）<textarea id="taskNote" rows="2" placeholder="章节、页码或想记住的事…"></textarea></label>
+      <label>完成状态<select id="taskStatus"><option value="todo">待开始</option><option value="doing">进行中</option><option value="done">已完成</option></select></label>
+      <div class="form-actions"><button type="button" class="secondary-btn" id="deleteTaskBtn">删除</button><button class="primary-btn" type="submit">保存任务</button></div>
+    </form>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
